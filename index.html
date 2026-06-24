@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSide Academy | エンジニアのための副業スクール</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #0B0F1A;
+            --bg-2: #111827;
+            --bg-3: #1A2235;
+            --blue: #4F8EF7;
+            --blue-dark: #3B7AE3;
+            --orange: #FF6935;
+            --orange-dark: #E55520;
+            --text: #E8EAF0;
+            --text-muted: #8892A4;
+            --border: #1E2A3E;
+            --radius: 12px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s, border-color 0.3s;
+            border-bottom: 1px solid transparent;
+        }
+        nav.scrolled {
+            background: rgba(11, 15, 26, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom-color: var(--border);
+        }
+        .nav-logo {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .nav-logo span { color: var(--blue); }
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-cta {
+            background: var(--orange) !important;
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 700 !important;
+        }
+        .nav-cta:hover { background: var(--orange-dark) !important; }
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 48px 80px;
+            background:
+                radial-gradient(ellipse at 25% 55%, rgba(79,142,247,0.12) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.08) 0%, transparent 45%),
+                var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(79,142,247,0.06) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+        .hero-content { max-width: 1100px; margin: 0 auto; width: 100%; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(79, 142, 247, 0.1);
+            border: 1px solid rgba(79, 142, 247, 0.25);
+            color: var(--blue);
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 36px;
+        }
+        .hero h1 {
+            font-size: clamp(2.4rem, 5.5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.18;
+            margin-bottom: 28px;
+            letter-spacing: -0.03em;
+        }
+        .hero h1 .accent { color: var(--orange); }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--blue) 0%, #A78BFA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 580px;
+            margin-bottom: 44px;
+            line-height: 1.85;
+        }
+        .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 64px; }
+        .btn-primary {
+            background: var(--orange);
+            color: white;
+            padding: 16px 42px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+            box-shadow: 0 4px 24px rgba(255, 105, 53, 0.38);
+        }
+        .btn-primary:hover {
+            background: var(--orange-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(255, 105, 53, 0.48);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            padding: 16px 42px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+        .hero-stats { display: flex; gap: 56px; flex-wrap: wrap; }
+        .hero-stat .num {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--blue);
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+        .hero-stat .label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* SECTION BASE */
+        section { padding: 100px 48px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            display: inline-block;
+            color: var(--blue);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        h2 {
+            font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+            font-weight: 900;
+            margin-bottom: 16px;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 540px;
+            margin-bottom: 60px;
+            line-height: 1.85;
+        }
+
+        /* PAIN */
+        .pain { background: var(--bg-2); }
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .pain-card {
+            background: var(--bg-3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+        .pain-card:hover { border-color: rgba(79,142,247,0.5); transform: translateY(-3px); }
+        .pain-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(79, 142, 247, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+        }
+        .pain-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+        .pain-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.75; }
+
+        /* CURRICULUM */
+        .curriculum { background: var(--bg); }
+        .curriculum-timeline { position: relative; }
+        .curriculum-timeline::before {
+            content: '';
+            position: absolute;
+            left: 29px;
+            top: 30px;
+            bottom: 30px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--blue), #8B5CF6);
+            border-radius: 2px;
+        }
+        .timeline-item { display: flex; gap: 28px; margin-bottom: 28px; }
+        .timeline-dot {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), #8B5CF6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px rgba(79,142,247,0.3);
+        }
+        .timeline-content {
+            background: var(--bg-3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            flex: 1;
+            margin-top: 8px;
+        }
+        .timeline-week {
+            color: var(--blue);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 6px;
+        }
+        .timeline-content h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+        .timeline-content p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.75; }
+
+        /* INSTRUCTOR */
+        .instructor { background: var(--bg-2); }
+        .instructor-inner {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .instructor-photo {
+            width: 260px;
+            height: 260px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #1E3A5F, #2D5A8E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            border: 1px solid var(--border);
+        }
+        .instructor-name { font-size: 1.8rem; font-weight: 900; margin-bottom: 6px; letter-spacing: -0.02em; }
+        .instructor-role { color: var(--blue); font-size: 0.88rem; font-weight: 600; margin-bottom: 20px; }
+        .instructor-bio { color: var(--text-muted); font-size: 0.92rem; line-height: 1.85; margin-bottom: 24px; }
+        .instructor-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            background: rgba(79, 142, 247, 0.08);
+            border: 1px solid rgba(79, 142, 247, 0.2);
+            color: var(--blue);
+            padding: 5px 13px;
+            border-radius: 100px;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        /* PRICING */
+        .pricing { background: var(--bg); }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            align-items: start;
+        }
+        .pricing-card {
+            background: var(--bg-3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .pricing-card.featured {
+            border-color: var(--blue);
+            background: rgba(79, 142, 247, 0.04);
+        }
+        .pricing-badge {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--blue), #6366F1);
+            color: white;
+            padding: 4px 18px;
+            border-radius: 100px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .pricing-plan {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 16px;
+        }
+        .pricing-price {
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 4px;
+            letter-spacing: -0.03em;
+        }
+        .pricing-price span { font-size: 0.9rem; font-weight: 400; color: var(--text-muted); }
+        .pricing-period { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 28px; }
+        .pricing-features { list-style: none; margin-bottom: 28px; }
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 9px 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+        .pricing-features li:last-child { border-bottom: none; }
+        .pricing-features li::before { content: '✓'; color: var(--blue); font-weight: 700; flex-shrink: 0; }
+        .btn-plan {
+            display: block;
+            text-align: center;
+            padding: 13px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-plan.primary { background: var(--orange); color: white; box-shadow: 0 4px 16px rgba(255,105,53,0.3); }
+        .btn-plan.primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+        .btn-plan.outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+        .btn-plan.outline:hover { border-color: var(--blue); color: var(--blue); }
+
+        /* FAQ */
+        .faq { background: var(--bg-2); }
+        .faq-list { margin-top: 0; }
+        .faq-item { border-bottom: 1px solid var(--border); }
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            gap: 16px;
+            font-family: inherit;
+        }
+        .faq-icon {
+            width: 26px;
+            height: 26px;
+            background: var(--bg-3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+            color: var(--blue);
+            transition: transform 0.25s;
+            border: 1px solid var(--border);
+        }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+        .faq-answer p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.85;
+            padding-bottom: 24px;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(140deg, #0D1F3C 0%, #0B0F1A 100%);
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        .cta-section h2 { margin-bottom: 14px; }
+        .cta-section p { color: var(--text-muted); font-size: 1rem; margin-bottom: 40px; line-height: 1.8; }
+
+        /* FOOTER */
+        footer {
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            padding: 40px 48px;
+            text-align: center;
+        }
+        footer .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+        footer .footer-logo span { color: var(--blue); }
+        footer p { color: var(--text-muted); font-size: 0.82rem; }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            nav { padding: 16px 20px; }
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 60px;
+                left: 0; right: 0;
+                background: var(--bg-2);
+                padding: 24px 20px;
+                border-bottom: 1px solid var(--border);
+                gap: 20px;
+                z-index: 999;
+            }
+            .nav-toggle { display: block; }
+            section { padding: 64px 20px; }
+            .hero { padding: 110px 20px 60px; }
+            .hero-stats { gap: 28px; }
+            .hero-buttons { flex-direction: column; }
+            .btn-primary, .btn-secondary { text-align: center; }
+            .instructor-inner { grid-template-columns: 1fr; text-align: center; }
+            .instructor-photo { margin: 0 auto 24px; width: 200px; height: 200px; font-size: 3.5rem; }
+            .instructor-tags { justify-content: center; }
+            .curriculum-timeline::before { display: none; }
+            .timeline-item { flex-direction: column; gap: 12px; }
+            footer { padding: 32px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <a href="#" class="nav-logo">Tech<span>Side</span> Academy</a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#pain">こんな悩みに</a></li>
+        <li><a href="#curriculum">カリキュラム</a></li>
+        <li><a href="#instructor">講師</a></li>
+        <li><a href="#pricing">料金</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact" class="nav-cta">無料相談</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" onclick="toggleNav()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">🚀 エンジニア特化の副業スクール</div>
+        <h1>
+            エンジニアのスキルで<br>
+            <span class="highlight">副業月10万円</span>を<br>
+            <span class="accent">3ヶ月で実現</span>する
+        </h1>
+        <p class="hero-sub">
+            営業・案件獲得・単価交渉まで、<br>
+            現役エンジニアが教える超実践カリキュラム。<br>
+            勉強するだけのスクールとは違います。
+        </p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn-primary">無料相談を予約する（30分）</a>
+            <a href="#curriculum" class="btn-secondary">カリキュラムを見る</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="num">93%</div>
+                <div class="label">3ヶ月以内に副業収入獲得</div>
+            </div>
+            <div class="hero-stat">
+                <div class="num">280+</div>
+                <div class="label">累計卒業生数</div>
+            </div>
+            <div class="hero-stat">
+                <div class="num">¥12万</div>
+                <div class="label">卒業後3ヶ月の平均月収</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain" id="pain">
+    <div class="container">
+        <span class="section-label">こんな悩みに</span>
+        <h2>「副業したいけど、<br>一歩が踏み出せない」</h2>
+        <p class="section-desc">多くのエンジニアが同じ壁にぶつかっています。TechSide Academyはその壁をひとつひとつ取り除きます。</p>
+        <div class="pain-grid">
+            <div class="pain-card">
+                <div class="pain-icon">😓</div>
+                <h3>スキルはあるのに案件が取れない</h3>
+                <p>GitHubにコードはあるのに、クライアントに選ばれない。営業・提案の方法がわからない。</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon">⏰</div>
+                <h3>本業が忙しくて時間が取れない</h3>
+                <p>週5〜10時間しかない。効率よく稼ぐ方法がわからず、時間だけが過ぎていく。</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon">💰</div>
+                <h3>単価の上げ方がわからない</h3>
+                <p>最初は安くやったのに、いつまでも低単価のまま。値上げを切り出す勇気がない。</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon">😰</div>
+                <h3>クライアント対応が怖い</h3>
+                <p>契約・請求・修正対応・トラブル。コード以外のことが全部不安で動けない。</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon">🗺️</div>
+                <h3>どこから始めていいかわからない</h3>
+                <p>クラウドソーシング？SNS？エージェント？選択肢が多すぎて一向に動けない。</p>
+            </div>
+            <div class="pain-card">
+                <div class="pain-icon">📉</div>
+                <h3>継続的な収入にならない</h3>
+                <p>たまに案件が取れても次に繋がらない。安定した副業収入の仕組みが作れない。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="curriculum" id="curriculum">
+    <div class="container">
+        <span class="section-label">カリキュラム</span>
+        <h2>実践で稼ぐための<br>6週間ロードマップ</h2>
+        <p class="section-desc">「勉強するだけ」で終わらない。毎週、実案件で使えるスキルと行動を積み上げます。</p>
+        <div class="curriculum-timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot">📋</div>
+                <div class="timeline-content">
+                    <div class="timeline-week">Week 1</div>
+                    <h3>副業戦略の設計</h3>
+                    <p>スキルの棚卸し、狙う市場の特定、3ヶ月の収益目標設定。自分が「勝てる領域」を見極める。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot">🎨</div>
+                <div class="timeline-content">
+                    <div class="timeline-week">Week 2</div>
+                    <h3>ポートフォリオ・プロフィール構築</h3>
+                    <p>クライアントに選ばれる実績の見せ方、各媒体の最適化、提案文テンプレートの作成。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot">📨</div>
+                <div class="timeline-content">
+                    <div class="timeline-week">Week 3</div>
+                    <h3>案件獲得の実践</h3>
+                    <p>クラウドソーシング攻略、SNS経由の受注法。この週で実際に5件以上の提案を行います。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot">🤝</div>
+                <div class="timeline-content">
+                    <div class="timeline-week">Week 4</div>
+                    <h3>契約・コミュニケーション術</h3>
+                    <p>見積もり・契約書の作り方、進捗共有の型、修正対応・トラブル防止の実践ノウハウ。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot">📈</div>
+                <div class="timeline-content">
+                    <div class="timeline-week">Week 5–6</div>
+                    <h3>単価アップと仕組み化</h3>
+                    <p>値上げ交渉の台本、リピーター・紹介を生む仕組み、週5時間でも回るフロー構築。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section class="instructor" id="instructor">
+    <div class="container">
+        <div class="instructor-inner">
+            <div class="instructor-photo">👨‍💻</div>
+            <div>
+                <span class="section-label">講師紹介</span>
+                <div class="instructor-name">田中 壮介</div>
+                <div class="instructor-role">現役フルスタックエンジニア / 副業コンサルタント</div>
+                <p class="instructor-bio">
+                    大手SIer出身、現在は事業会社のWebエンジニアとして勤務しながら副業で月35万円を稼ぐ。
+                    クラウドソーシング・直接営業・SNS経由の3ルートすべてで案件を獲得した経験を持つ。<br><br>
+                    「副業で消耗したくない」エンジニアのために効率最優先のノウハウを体系化。
+                    これまでに280名以上のエンジニアの副業デビューをサポート。
+                </p>
+                <div class="instructor-tags">
+                    <span class="tag">副業月収35万円</span>
+                    <span class="tag">React / Next.js</span>
+                    <span class="tag">WordPress</span>
+                    <span class="tag">280名以上指導</span>
+                    <span class="tag">元SIer</span>
+                    <span class="tag">SNS集客経験あり</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+    <div class="container">
+        <span class="section-label">料金プラン</span>
+        <h2>あなたに合った<br>プランを選んでください</h2>
+        <p class="section-desc">全プランに返金保証付き。3ヶ月以内に副業収入ゼロの場合は全額返金します。</p>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-plan">スターター</div>
+                <div class="pricing-price">¥49,800<span>（一括）</span></div>
+                <div class="pricing-period">または ¥9,800/月 × 6回</div>
+                <ul class="pricing-features">
+                    <li>6週間カリキュラム（動画）</li>
+                    <li>テンプレート素材一式</li>
+                    <li>コミュニティ参加権（永続）</li>
+                    <li>月2回 グループ質問会</li>
+                </ul>
+                <a href="#contact" class="btn-plan outline">このプランで始める</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="pricing-badge">最も人気</div>
+                <div class="pricing-plan">スタンダード</div>
+                <div class="pricing-price">¥89,800<span>（一括）</span></div>
+                <div class="pricing-period">または ¥16,800/月 × 6回</div>
+                <ul class="pricing-features">
+                    <li>スターターの全内容</li>
+                    <li>週1回 個別フィードバック</li>
+                    <li>ポートフォリオ・提案文レビュー</li>
+                    <li>提案文添削（無制限）</li>
+                    <li>6ヶ月間サポート付き</li>
+                </ul>
+                <a href="#contact" class="btn-plan primary">このプランで始める</a>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-plan">プレミアム</div>
+                <div class="pricing-price">¥148,000<span>（一括）</span></div>
+                <div class="pricing-period">または ¥28,000/月 × 6回</div>
+                <ul class="pricing-features">
+                    <li>スタンダードの全内容</li>
+                    <li>週1回 マンツーマン面談</li>
+                    <li>案件紹介サポート</li>
+                    <li>契約・単価交渉の同席</li>
+                    <li>12ヶ月間サポート付き</li>
+                </ul>
+                <a href="#contact" class="btn-plan outline">このプランで始める</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+    <div class="container">
+        <span class="section-label">よくある質問</span>
+        <h2>不安を解消してから<br>始めましょう</h2>
+        <p class="section-desc" style="margin-bottom: 40px;">どんな質問でもお気軽に。無料相談でも何でも聞けます。</p>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>プログラミング歴が浅くても受講できますか？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>HTML/CSS/JavaScript の基礎知識があれば受講可能です。「まだスキルが足りない」と感じる方こそ早めに受講することを推奨します。実務レベルへの到達と副業開始を同時に進められます。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>本業が忙しい会社員でも続けられますか？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>週5〜8時間の学習を想定して設計されています。動画は倍速再生・スキップ可能。グループ質問会も録画を後から見られるので、平日の隙間時間と土日で無理なく進められます。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>MacでもWindowsでも受講できますか？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>どちらでも受講できます。使用するツールはすべてOS問わず動作するものを採用しています。スマートフォンでも動画視聴・コミュニティ参加が可能です。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>返金保証の詳細を教えてください</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>受講開始から3ヶ月以内に副業収入がゼロの場合、全額返金します。条件はカリキュラムの80%以上を完了し、5件以上の提案を行っていること。詳細は無料相談時にご説明します。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>受講後も相談できますか？</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>コミュニティへの永続アクセスはすべてのプランに含まれます。卒業生同士の案件紹介も活発で、受講後も繋がりを持てます。プランによって個別サポート期間が異なります。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+    <div class="container">
+        <span class="section-label">無料相談</span>
+        <h2>まずは無料相談から<br>始めましょう</h2>
+        <p>
+            あなたのスキル・状況に合ったプランを個別にご提案します。<br>
+            勧誘はしません。相談だけでもOKです。
+        </p>
+        <a href="#" class="btn-primary" style="display: inline-block;">無料相談を予約する（30分・完全無料）</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">Tech<span>Side</span> Academy</div>
+    <p>&copy; 2026 TechSide Academy. All rights reserved.</p>
+</footer>
+
+<script>
+    const nav = document.getElementById('nav');
+    const navLinks = document.getElementById('navLinks');
+
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    function toggleNav() {
+        navLinks.classList.toggle('open');
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    function toggleFaq(btn) {
+        const item = btn.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item.open').forEach(el => {
+            el.classList.remove('open');
+            el.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+
+        if (!isOpen) {
+            item.classList.add('open');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+    }
+</script>
+</body>
+</html>
